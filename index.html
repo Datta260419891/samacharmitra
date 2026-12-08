@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" type="image/png" sizes="32x32" href="/favicon.png"><link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" sizes="192x192" href="/icon-192.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SamacharMitra - News in Short, official sources (PIB + Wikipedia)</title>
+<meta name="description" content="SamacharMitra - news in short cards from official sources: PIB (Govt of India) English and Hindi releases, and Wikipedia current events. Swipe up for the next card. Free. By Crackexam Team.">
+<meta name="theme-color" content="#f5f5f7">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0e1216;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;color:#17212c;overscroll-behavior:none}
+#top{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(8px + env(safe-area-inset-top)) 12px 18px;background:linear-gradient(rgba(8,10,14,.82),rgba(8,10,14,0));color:#fff}
+#top h1{margin:0 0 7px;font-size:17px;display:flex;align-items:center;gap:8px}
+#top h1 i{width:9px;height:20px;border-radius:4px;background:linear-gradient(#ff9800,#e65100);display:inline-block}
+#lang{margin-left:auto;display:flex;gap:4px}#lang button{border:1.5px solid rgba(255,255,255,.4);background:rgba(20,26,34,.55);color:#e6edf5;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;cursor:pointer}#lang button.on{background:#ffb74d;border-color:#ffb74d;color:#20160a}
+#top h1 small{font-size:9.5px;color:#ffb74d;letter-spacing:2px;font-weight:800;margin-left:auto}
+#chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid rgba(255,255,255,.35);background:rgba(20,26,34,.55);backdrop-filter:blur(6px);color:#e6edf5;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:800;cursor:pointer}
+.chip.on{background:#ffb74d;border-color:#ffb74d;color:#20160a}
+#prog{position:absolute;left:0;bottom:12px;height:3px;width:0;background:linear-gradient(90deg,#ff9800,#66bb6a,#42a5f5);transition:width .2s}
+#feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.card{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;background:#fffdf8;position:relative;overflow:hidden}
+.img{flex:0 0 40%;position:relative;background:#222;overflow:hidden}
+.img img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
+.img img.ok{opacity:1}
+.hero{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-weight:900;font-size:44px;letter-spacing:3px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.18}
+.img:after{content:'';z-index:1;position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.badge{position:absolute;left:12px;bottom:12px;z-index:3;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1px;border-radius:8px;padding:4px 10px}
+.t-pib .hero,.t-pib .badge{background:linear-gradient(135deg,#e65100,#ff9800)}
+.t-pibhi .hero,.t-pibhi .badge{background:linear-gradient(135deg,#1b5e20,#43a047)}
+.t-wiki .hero,.t-wiki .badge{background:linear-gradient(135deg,#0d47a1,#42a5f5)}
+.t-info .hero,.t-info .badge{background:linear-gradient(135deg,#37474f,#78909c)}
+.hero{background:none!important}.t-pib .hero{background:linear-gradient(135deg,#e65100,#ff9800)!important}.t-pibhi .hero{background:linear-gradient(135deg,#1b5e20,#43a047)!important}.t-wiki .hero{background:linear-gradient(135deg,#0d47a1,#42a5f5)!important}.t-info .hero{background:linear-gradient(135deg,#37474f,#78909c)!important}
+.body{flex:1;padding:16px 18px 8px;overflow:hidden;display:flex;flex-direction:column}
+.head{font-size:21px;line-height:1.35;font-weight:800;margin:0 0 10px;color:#101a26}
+.sum{font-size:15.5px;line-height:1.65;color:#3a4756;margin:0;display:-webkit-box;-webkit-line-clamp:9;-webkit-box-orient:vertical;overflow:hidden}
+.lbl{font-size:11px;font-weight:800;color:#8a97a6;letter-spacing:.8px;margin:0 0 4px;text-transform:uppercase}
+.meta{margin-top:auto;font-size:11.5px;color:#8a97a6;font-weight:700;padding-top:6px}
+.bar{flex:0 0 auto;background:#101a26;color:#fff;padding:11px 14px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.bar a.read{flex:1;color:#fff;text-decoration:none;min-width:0}
+.bar a.read b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a.read span{font-size:11px;color:#ffb74d;font-weight:700}
+.ib{border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:12px;padding:8px 12px;font-size:12.5px;font-weight:800;cursor:pointer}
+.ib.on{background:#ffb74d;border-color:#ffb74d;color:#20160a}
+.up{position:absolute;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));font-size:11px;color:#8a97a6;font-weight:800}
+.cap{position:absolute;right:10px;bottom:10px;z-index:3;max-width:55%;font-size:10px;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-ag-india .hero,.t-ag-india .badge{background:linear-gradient(135deg,#ad1457,#ec407a)!important}
+.t-ag-world .hero,.t-ag-world .badge{background:linear-gradient(135deg,#0d47a1,#26c6da)!important}
+.t-ag-sports .hero,.t-ag-sports .badge{background:linear-gradient(135deg,#1b5e20,#9ccc65)!important}
+.t-ag-entertainment .hero,.t-ag-entertainment .badge{background:linear-gradient(135deg,#6a1b9a,#ff7043)!important}
+.t-ag-states .hero,.t-ag-states .badge{background:linear-gradient(135deg,#00695c,#ffb300)!important}
+.hero span.ag{font-size:30px;text-align:center;padding:0 18px;line-height:1.15}
+.xs{margin:10px 0 0;font-size:12.5px;font-weight:800;color:#2e7d32}.xs.one{color:#8a97a6}
+.xn{font-size:10.5px;color:#9aa7b5;margin:2px 0 0;font-weight:600}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none;align-items:flex-end}
+#sheet .box{background:#fffdf8;width:100%;max-height:75dvh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+#sheet h3{margin:0 0 10px;font-size:17px}
+#sheet .sb{display:inline-block;margin:4px 6px 4px 0;border:1.5px solid #d9cdb8;background:#fff;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:800;color:#17212c}
+#sheet p{font-size:11.5px;color:#7d8a99;line-height:1.5}
+.end{justify-content:center;align-items:center;text-align:center;padding:30px;background:#101a26;color:#c8d2dd}
+.end h2{color:#fff;margin:0 0 10px}.end p{font-size:13px;line-height:1.7;color:#9aa7b5;max-width:420px}
+.end a{color:#ffb74d;font-weight:700;text-decoration:none}
+.end .ib{margin-top:14px}
+.atr{color:#8a5a00;background:#fff4dc;border-radius:8px;padding:6px 8px;font-size:12px;line-height:1.35}
+/* Apple look layer */
+html,body{background:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+#top{background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#1d1d1f;border-bottom:.5px solid rgba(0,0,0,.1);padding-bottom:8px}
+#top h1{font-size:19px;font-weight:700;letter-spacing:-.3px}
+#top h1 i{background:#0071e3;width:8px;height:18px;border-radius:4px}
+#lang button{border:0;background:#e8e8ed;color:#1d1d1f;border-radius:980px;padding:5px 11px;font-weight:600}
+.chip{border:0;background:#e8e8ed;color:#1d1d1f;backdrop-filter:none;font-weight:600;padding:7px 14px}
+.chip.on{background:#1d1d1f;color:#fff}
+#prog{background:#0071e3;bottom:0}
+.card{background:#f5f5f7;padding-top:calc(104px + env(safe-area-inset-top))}
+.img{flex:0 0 34%;margin:0 16px;border-radius:22px}
+.img:after{display:none}
+.badge{background:rgba(255,255,255,.85)!important;color:#1d1d1f;border-radius:980px;font-weight:600;letter-spacing:.3px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero{background:#e8e8ed!important;color:#86868b}
+.hero svg{display:none}
+.t-pib .hero,.t-pibhi .hero,.t-wiki .hero,.t-info .hero,.t-ag-india .hero,.t-ag-world .hero,.t-ag-sports .hero,.t-ag-entertainment .hero,.t-ag-states .hero{background:#e8e8ed!important}
+.body{padding:18px 22px 8px}
+.head{font-size:22px;font-weight:700;letter-spacing:-.4px;color:#1d1d1f;line-height:1.28}
+.sum{color:#424245;font-size:16px}
+.lbl,.meta,.xn{color:#86868b}
+.xs{color:#248a3d}.xs.one{color:#86868b}
+.bar{background:rgba(255,255,255,.85);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#1d1d1f;border-top:.5px solid rgba(0,0,0,.1)}
+.bar a.read{color:#1d1d1f}.bar a.read span{color:#0071e3;font-weight:600}
+.ib{border:0;background:#e8e8ed;color:#0071e3;border-radius:980px;padding:9px 15px;font-weight:600}
+.ib.on{background:#0071e3;color:#fff}
+.up{color:#86868b}
+#sheet .box{background:#fff;border-radius:22px 22px 0 0}
+#sheet .sb{border:0;background:#f5f5f7;border-radius:980px}
+.end{background:#f5f5f7;color:#424245}.end h2{color:#1d1d1f}.end p{color:#6e6e73}.end a{color:#0071e3}
+#lang button.on{background:#1d1d1f;color:#fff;border:0}
+.atr{background:#f5f5f7;color:#6e6e73}
+</style>
+</head>
+<body>
+<div id="top"><h1><i></i>SamacharMitra <span id="lang"><button type="button" data-l="en">EN</button><button type="button" data-l="hi">हिंदी</button><button type="button" data-l="te">తెలుగు</button></span></h1>
+<div id="chips"></div><div id="prog"></div></div>
+<div id="feed"></div>
+<div id="sheet"><div class="box"><h3>Pick a state</h3><div id="sbtn"></div><p id="snote"></p></div></div>
+<script>
+var LANG='en';try{LANG=localStorage.smLang||'en';}catch(e){}
+var I18N={
+en:{all:'All',india:'India',world:'World',sports:'Sports',entertainment:'Entertainment',states:'States',multi:'2+ sources',pib:'PIB Govt',pibhi:'PIB Hindi',wiki:'Wikipedia',saved:'\u2605 Saved',refresh:'\u21bb Refresh',read:'Read full at source',share:'Share',single:'Single source in our feeds',rep:'Reported by',repn:'sources',matched:'Matched by similar headline words. This is not a fact-check.',tapbar:'Tap the bar below to read the full official release.',loading:'Loading latest news...',nonews:'No news loaded',nosaved:'Nothing saved yet',tapstar:'Tap the star on a card to save it here.',chk:'Check internet and tap Refresh.',m:' min ago',h:' h ago',d:' d ago',newsl:'NEWS',copied:'Copied'},
+hi:{all:'\u0938\u092d\u0940',multi:'2+ \u0938\u094d\u0930\u094b\u0924',pibhi:'\u092a\u0940\u0906\u0908\u092c\u0940 \u0939\u093f\u0902\u0926\u0940',saved:'\u2605 \u0938\u0939\u0947\u091c\u0947 \u0917\u090f',refresh:'\u21bb \u0930\u093f\u092b\u094d\u0930\u0947\u0936',read:'\u0938\u094d\u0930\u094b\u0924 \u092a\u0930 \u092a\u0942\u0930\u093e \u092a\u0922\u093c\u0947\u0902',share:'\u0936\u0947\u092f\u0930',single:'\u0939\u092e\u093e\u0930\u0947 \u092b\u093c\u0940\u0921 \u092e\u0947\u0902 \u090f\u0915 \u0939\u0940 \u0938\u094d\u0930\u094b\u0924',rep:'\u0930\u093f\u092a\u094b\u0930\u094d\u091f \u0915\u0930\u0928\u0947 \u0935\u093e\u0932\u0947',repn:'\u0938\u094d\u0930\u094b\u0924',matched:'\u092e\u093f\u0932\u0924\u0947-\u091c\u0941\u0932\u0924\u0947 \u0936\u0940\u0930\u094d\u0937\u0915 \u0936\u092c\u094d\u0926\u094b\u0902 \u0938\u0947 \u092e\u093f\u0932\u093e\u0928\u0964 \u092f\u0939 \u092b\u093c\u0948\u0915\u094d\u091f-\u091a\u0947\u0915 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964',tapbar:'\u092a\u0942\u0930\u0940 \u0906\u0927\u093f\u0915\u093e\u0930\u093f\u0915 \u0935\u093f\u091c\u094d\u091e\u092a\u094d\u0924\u093f \u092a\u0922\u093c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0928\u0940\u091a\u0947 \u0915\u0940 \u092a\u091f\u094d\u091f\u0940 \u0926\u092c\u093e\u090f\u0902\u0964',loading:'\u0924\u093e\u091c\u093c\u093e \u0938\u092e\u093e\u091a\u093e\u0930 \u0932\u094b\u0921 \u0939\u094b \u0930\u0939\u0947 \u0939\u0948\u0902...',nonews:'\u0915\u094b\u0908 \u0938\u092e\u093e\u091a\u093e\u0930 \u0932\u094b\u0921 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906',nosaved:'\u0905\u092d\u0940 \u0915\u0941\u091b \u0938\u0939\u0947\u091c\u093e \u0928\u0939\u0940\u0902 \u0939\u0948',tapstar:'\u0938\u0939\u0947\u091c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0915\u093e\u0930\u094d\u0921 \u092a\u0930 \u0924\u093e\u0930\u093e \u0926\u092c\u093e\u090f\u0902\u0964',chk:'\u0907\u0902\u091f\u0930\u0928\u0947\u091f \u091c\u093e\u0902\u091a\u0947\u0902 \u0914\u0930 \u0930\u093f\u092b\u094d\u0930\u0947\u0936 \u0926\u092c\u093e\u090f\u0902\u0964',m:' \u092e\u093f\u0928\u091f \u092a\u0939\u0932\u0947',h:' \u0918\u0902\u091f\u0947 \u092a\u0939\u0932\u0947',d:' \u0926\u093f\u0928 \u092a\u0939\u0932\u0947',newsl:'\u0938\u092e\u093e\u091a\u093e\u0930',copied:'\u0915\u0949\u092a\u0940 \u0939\u0941\u0906',
+ end:'\u092f\u0947 \u0938\u092e\u093e\u091a\u093e\u0930 \u0915\u093e\u0930\u094d\u0921 \u0938\u093e\u0930\u094d\u0935\u091c\u0928\u093f\u0915 \u0938\u094d\u0930\u094b\u0924\u094b\u0902 \u0938\u0947 \u0939\u0948\u0902: \u092c\u0940\u092c\u0940\u0938\u0940 \u0939\u093f\u0902\u0926\u0940, \u090f\u0928\u0921\u0940\u091f\u0940\u0935\u0940 \u0916\u092c\u0930, \u0906\u091c \u0924\u0915, \u0926\u0948\u0928\u093f\u0915 \u092d\u093e\u0938\u094d\u0915\u0930, \u0905\u092e\u0930 \u0909\u091c\u093e\u0932\u093e, \u091c\u093c\u0940 \u0928\u094d\u092f\u0942\u091c\u093c, \u090f\u092c\u0940\u092a\u0940 \u0932\u093e\u0907\u0935 \u0914\u0930 \u092a\u0940\u0906\u0908\u092c\u0940\u0964 \u0939\u0930 \u0915\u093e\u0930\u094d\u0921 \u092e\u0947\u0902 \u0938\u093f\u0930\u094d\u092b\u093c \u0936\u0940\u0930\u094d\u0937\u0915 \u0914\u0930 \u092b\u093c\u0940\u0921 \u0915\u093e \u0905\u092a\u0928\u093e \u091b\u094b\u091f\u093e \u0935\u093f\u0935\u0930\u0923 \u0939\u0948, \u0938\u094d\u0930\u094b\u0924 \u0915\u093e \u0928\u093e\u092e \u0936\u094d\u0930\u0947\u092f \u0915\u0947 \u0930\u0942\u092a \u092e\u0947\u0902 \u0939\u0948, \u0914\u0930 \u092a\u0942\u0930\u0940 \u0916\u093c\u092c\u0930 \u0915\u093e \u0932\u093f\u0902\u0915 \u0939\u0948\u0964 \u0915\u0941\u091b \u092d\u0940 \u092c\u0926\u0932\u093e \u092f\u093e \u0905\u0928\u0941\u0935\u093e\u0926 \u0928\u0939\u0940\u0902 \u0915\u093f\u092f\u093e \u0917\u092f\u093e\u0964'},
+te:{all:'\u0c05\u0c28\u0c4d\u0c28\u0c40',multi:'2+ \u0c2e\u0c42\u0c32\u0c3e\u0c32\u0c41',saved:'\u2605 \u0c38\u0c47\u0c35\u0c4d \u0c1a\u0c47\u0c38\u0c3f\u0c28\u0c35\u0c3f',refresh:'\u21bb \u0c30\u0c3f\u0c2b\u0c4d\u0c30\u0c46\u0c37\u0c4d',read:'\u0c2e\u0c42\u0c32\u0c02\u0c32\u0c4b \u0c2a\u0c42\u0c30\u0c4d\u0c24\u0c3f\u0c17\u0c3e \u0c1a\u0c26\u0c35\u0c02\u0c21\u0c3f',share:'\u0c37\u0c47\u0c30\u0c4d',single:'\u0c2e\u0c3e \u0c2b\u0c40\u0c21\u0c4d\u200c\u0c32\u0c32\u0c4b \u0c12\u0c15\u0c47 \u0c2e\u0c42\u0c32\u0c02',rep:'\u0c28\u0c3f\u0c35\u0c47\u0c26\u0c3f\u0c02\u0c1a\u0c3f\u0c28\u0c35\u0c3f',repn:'\u0c2e\u0c42\u0c32\u0c3e\u0c32\u0c41',matched:'\u0c12\u0c15\u0c47\u0c32\u0c3e \u0c09\u0c28\u0c4d\u0c28 \u0c36\u0c40\u0c30\u0c4d\u0c37\u0c3f\u0c15 \u0c2a\u0c26\u0c3e\u0c32\u0c24\u0c4b \u0c38\u0c30\u0c3f\u0c2a\u0c4b\u0c32\u0c3f\u0c15. \u0c07\u0c26\u0c3f \u0c2b\u0c4d\u0c2f\u0c3e\u0c15\u0c4d\u0c1f\u0c4d-\u0c1a\u0c46\u0c15\u0c4d \u0c15\u0c3e\u0c26\u0c41.',tapbar:'',loading:'\u0c24\u0c3e\u0c1c\u0c3e \u0c35\u0c3e\u0c30\u0c4d\u0c24\u0c32\u0c41 \u0c32\u0c4b\u0c21\u0c4d \u0c05\u0c35\u0c41\u0c24\u0c41\u0c28\u0c4d\u0c28\u0c3e\u0c2f\u0c3f...',nonews:'\u0c35\u0c3e\u0c30\u0c4d\u0c24\u0c32\u0c41 \u0c32\u0c4b\u0c21\u0c4d \u0c15\u0c3e\u0c32\u0c47\u0c26\u0c41',nosaved:'\u0c07\u0c02\u0c15\u0c3e \u0c0f\u0c26\u0c40 \u0c38\u0c47\u0c35\u0c4d \u0c1a\u0c47\u0c2f\u0c32\u0c47\u0c26\u0c41',tapstar:'\u0c38\u0c47\u0c35\u0c4d \u0c1a\u0c47\u0c2f\u0c21\u0c3e\u0c28\u0c3f\u0c15\u0c3f \u0c15\u0c3e\u0c30\u0c4d\u0c21\u0c41\u0c2a\u0c48 \u0c28\u0c15\u0c4d\u0c37\u0c24\u0c4d\u0c30\u0c02 \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c02\u0c21\u0c3f.',chk:'\u0c07\u0c02\u0c1f\u0c30\u0c4d\u0c28\u0c46\u0c1f\u0c4d \u0c1a\u0c42\u0c38\u0c3f \u0c30\u0c3f\u0c2b\u0c4d\u0c30\u0c46\u0c37\u0c4d \u0c28\u0c4a\u0c15\u0c4d\u0c15\u0c02\u0c21\u0c3f.',m:' \u0c28\u0c3f\u0c2e\u0c3f\u0c37\u0c3e\u0c32 \u0c15\u0c4d\u0c30\u0c3f\u0c24\u0c02',h:' \u0c17\u0c02\u0c1f\u0c32 \u0c15\u0c4d\u0c30\u0c3f\u0c24\u0c02',d:' \u0c30\u0c4b\u0c1c\u0c41\u0c32 \u0c15\u0c4d\u0c30\u0c3f\u0c24\u0c02',newsl:'\u0c35\u0c3e\u0c30\u0c4d\u0c24\u0c32\u0c41',copied:'\u0c15\u0c3e\u0c2a\u0c40 \u0c05\u0c2f\u0c4d\u0c2f\u0c3f\u0c02\u0c26\u0c3f',
+ end:'\u0c08 \u0c35\u0c3e\u0c30\u0c4d\u0c24\u0c3e \u0c15\u0c3e\u0c30\u0c4d\u0c21\u0c41\u0c32\u0c41 \u0c2a\u0c4d\u0c30\u0c1c\u0c3e \u0c2e\u0c42\u0c32\u0c3e\u0c32 \u0c28\u0c41\u0c02\u0c21\u0c3f: \u0c2c\u0c40\u0c2c\u0c40\u0c38\u0c40 \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41, \u0c35\u0c28\u0c4d\u200c\u0c07\u0c02\u0c21\u0c3f\u0c2f\u0c3e \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41, \u0c38\u0c3e\u0c15\u0c4d\u0c37\u0c3f, \u0c28\u0c2e\u0c38\u0c4d\u0c24\u0c47 \u0c24\u0c46\u0c32\u0c02\u0c17\u0c3e\u0c23, \u0c1f\u0c40\u0c35\u0c409 \u0c24\u0c46\u0c32\u0c41\u0c17\u0c41, \u0c0e\u0c28\u0c4d\u200c\u0c1f\u0c40\u0c35\u0c40, 10\u0c1f\u0c40\u0c35\u0c40. \u0c2a\u0c4d\u0c30\u0c24\u0c3f \u0c15\u0c3e\u0c30\u0c4d\u0c21\u0c41\u0c32\u0c4b \u0c36\u0c40\u0c30\u0c4d\u0c37\u0c3f\u0c15 \u0c2e\u0c30\u0c3f\u0c2f\u0c41 \u0c2b\u0c40\u0c21\u0c4d \u0c07\u0c1a\u0c4d\u0c1a\u0c3f\u0c28 \u0c1a\u0c3f\u0c28\u0c4d\u0c28 \u0c35\u0c3f\u0c35\u0c30\u0c23 \u0c2e\u0c3e\u0c24\u0c4d\u0c30\u0c2e\u0c47 \u0c09\u0c02\u0c1f\u0c41\u0c02\u0c26\u0c3f, \u0c38\u0c02\u0c38\u0c4d\u0c25 \u0c2a\u0c47\u0c30\u0c41 \u0c15\u0c4d\u0c30\u0c46\u0c21\u0c3f\u0c1f\u0c4d\u200c\u0c17\u0c3e \u0c09\u0c02\u0c1f\u0c41\u0c02\u0c26\u0c3f, \u0c2a\u0c42\u0c30\u0c4d\u0c24\u0c3f \u0c35\u0c3e\u0c30\u0c4d\u0c24 \u0c15\u0c4b\u0c38\u0c02 \u0c2e\u0c42\u0c32\u0c3e\u0c28\u0c3f\u0c15\u0c3f \u0c32\u0c3f\u0c02\u0c15\u0c4d \u0c09\u0c02\u0c1f\u0c41\u0c02\u0c26\u0c3f. \u0c0f\u0c26\u0c40 \u0c2e\u0c3e\u0c30\u0c4d\u0c1a\u0c32\u0c47\u0c26\u0c41 \u0c32\u0c47\u0c26\u0c3e \u0c05\u0c28\u0c41\u0c35\u0c26\u0c3f\u0c02\u0c1a\u0c32\u0c47\u0c26\u0c41.'}
+};
+Object.assign(I18N.en,{auto:'Auto-translated',orig:'Original',atr:'Auto-translated from {s} \u00b7 machine translation, may contain errors',origr:'Original ({l})',ln_en:'English',ln_hi:'Hindi',ln_te:'Telugu'});
+Object.assign(I18N.hi,{auto:'\u0911\u091f\u094b-\u0905\u0928\u0941\u0935\u093e\u0926',orig:'\u092e\u0942\u0932',atr:'{s} \u0938\u0947 \u0911\u091f\u094b-\u0905\u0928\u0941\u0935\u093e\u0926\u093f\u0924 \u00b7 \u092e\u0936\u0940\u0928 \u0905\u0928\u0941\u0935\u093e\u0926, \u0917\u0932\u0924\u093f\u092f\u093e\u0901 \u0939\u094b \u0938\u0915\u0924\u0940 \u0939\u0948\u0902',origr:'\u092e\u0942\u0932 ({l})',ln_en:'\u0905\u0902\u0917\u094d\u0930\u0947\u091c\u093c\u0940',ln_hi:'\u0939\u093f\u0902\u0926\u0940',ln_te:'\u0924\u0947\u0932\u0941\u0917\u0942'});
+Object.assign(I18N.te,{auto:'\u0c06\u0c1f\u0c4b-\u0c05\u0c28\u0c41\u0c35\u0c3e\u0c26\u0c02',orig:'\u0c05\u0c38\u0c32\u0c41',atr:'{s} \u0c28\u0c41\u0c02\u0c21\u0c3f \u0c06\u0c1f\u0c4b-\u0c05\u0c28\u0c41\u0c35\u0c3e\u0c26\u0c02 \u00b7 \u0c2e\u0c46\u0c37\u0c3f\u0c28\u0c4d \u0c05\u0c28\u0c41\u0c35\u0c3e\u0c26\u0c02, \u0c24\u0c2a\u0c4d\u0c2a\u0c41\u0c32\u0c41 \u0c09\u0c02\u0c21\u0c35\u0c1a\u0c4d\u0c1a\u0c41',origr:'\u0c05\u0c38\u0c32\u0c41 ({l})',ln_en:'\u0c06\u0c02\u0c17\u0c4d\u0c32\u0c02',ln_hi:'\u0c39\u0c3f\u0c02\u0c26\u0c40',ln_te:'\u0c24\u0c46\u0c32\u0c41\u0c17\u0c41'});
+Object.assign(I18N.en,{u1:'Latest agency story',u2:'News file built',u3:'Page last checked',u4:'agency news changes only when the news file is rebuilt'});
+Object.assign(I18N.hi,{u1:'\u0938\u092c\u0938\u0947 \u0928\u0908 \u090f\u091c\u0947\u0902\u0938\u0940 \u0916\u092c\u0930',u2:'\u0928\u094d\u092f\u0942\u091c\u093c \u092b\u093c\u093e\u0907\u0932 \u092c\u0928\u0940',u3:'\u092a\u0947\u091c \u0915\u0940 \u0906\u0916\u093c\u093f\u0930\u0940 \u091c\u093e\u0901\u091a',u4:'\u090f\u091c\u0947\u0902\u0938\u0940 \u0928\u094d\u092f\u0942\u091c\u093c \u0924\u092d\u0940 \u092c\u0926\u0932\u0924\u0940 \u0939\u0948 \u091c\u092c \u092b\u093c\u093e\u0907\u0932 \u092b\u093f\u0930 \u092c\u0928\u0924\u0940 \u0939\u0948'});
+Object.assign(I18N.te,{u1:'\u0c24\u0c3e\u0c1c\u0c3e \u0c0f\u0c1c\u0c46\u0c02\u0c38\u0c40 \u0c35\u0c3e\u0c30\u0c4d\u0c24',u2:'\u0c28\u0c4d\u0c2f\u0c42\u0c38\u0c4d \u0c2b\u0c48\u0c32\u0c4d \u0c24\u0c2f\u0c3e\u0c30\u0c48\u0c02\u0c26\u0c3f',u3:'\u0c2a\u0c47\u0c1c\u0c40 \u0c1a\u0c3f\u0c35\u0c30\u0c3f \u0c24\u0c28\u0c3f\u0c16\u0c40',u4:'\u0c2b\u0c48\u0c32\u0c4d \u0c2e\u0c33\u0c4d\u0c32\u0c40 \u0c24\u0c2f\u0c3e\u0c30\u0c48\u0c24\u0c47\u0c28\u0c47 \u0c0f\u0c1c\u0c46\u0c02\u0c38\u0c40 \u0c35\u0c3e\u0c30\u0c4d\u0c24\u0c32\u0c41 \u0c2e\u0c3e\u0c30\u0c41\u0c24\u0c3e\u0c2f\u0c3f'});
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||'';}
+var FEEDS={
+ pib:{name:'PIB \u00b7 Govt of India',rss:'https://pib.gov.in/RssMain.aspx?ModId=6&reg=3&lang=1'},
+ pibhi:{name:'\u092a\u0940\u0906\u0908\u092c\u0940 \u00b7 \u0939\u093f\u0902\u0926\u0940',rss:'https://pib.gov.in/RssMain.aspx?ModId=6'}
+};
+var all=[],acc=[],filter='all',MAXW=60,lastLoad=0,EVERY=300000,snap=0,CATN={india:'INDIA',world:'WORLD',sports:'SPORTS',entertainment:'ENTERTAINMENT',states:'STATES'};
+function istNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function wikiDate(d){return d.getFullYear()+'_'+d.toLocaleDateString('en-US',{month:'long'})+'_'+d.getDate();}
+function stripWiki(s){
+ return s.replace(/\[https?:[^\s\]]+\s+"?([^\]"]+)"?\]/g,'($1)').replace(/\[https?:[^\]]+\]/g,'')
+ .replace(/\[\[([^\]|]*)\|([^\]]*)\]\]/g,'$2').replace(/\[\[([^\]]*)\]\]/g,'$1')
+ .replace(/''+/g,'').replace(/\{\{[^}]*\}\}/g,'').replace(/<[^>]*>/g,'').replace(/\(\(([^)]*)\)\)/g,'($1)').replace(/\s+/g,' ').trim();
+}
+function firstTopic(l){
+ var re=/\[\[([^\]|#]+)(?:\|([^\]]*))?\]\]/g,m,out=[];
+ while((m=re.exec(l))&&out.length<4){var t=m[1].trim(),disp=(m[2]||m[1]).trim();if(/^(File|Category|Wikipedia|Portal|Help):/i.test(t))continue;if(/^\d{1,4}$/.test(t)||/^(January|February|March|April|May|June|July|August|September|October|November|December)\b/.test(t))continue;if(!/^[A-Z]/.test(disp))continue;out.push(t);}
+ return out;
+}
+function parseBullets(wt,dayUrl,dayLabel){
+ var out=[],sec='News';
+ wt.split('\n').forEach(function(l){
+  var m=l.match(/^'''(.+)'''/);if(m){sec=stripWiki(m[1]);return;}
+  if(/^\*+[^*]/.test(l)){var t=stripWiki(l.replace(/^\*+/,''));if(t.length>40)out.push({t:t,sec:sec,topics:firstTopic(l)});}
+ });
+ out.forEach(function(o){o.url=dayUrl;o.day=dayLabel;});
+ return out;
+}
+function shortHead(t){
+ var w=t.split(/\s+/),m=t.match(/^(.{25,110}?)(?:,| as | after | with | over | amid | following )/);
+ if(m&&m[1].split(/\s+/).length>=4&&m[1].split(/\s+/).length<=16)return m[1];
+ if(w.length<=14)return t;return w.slice(0,12).join(' ')+'\u2026';
+}
+function trimWords(s,n){var w=s.split(/\s+/);if(w.length<=n)return s;return w.slice(0,n).join(' ').replace(/[,;:\-(]+$/,'')+'\u2026';}
+function loadRSS(key){
+ return fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(FEEDS[key].rss))
+ .then(function(r){if(!r.ok)throw 0;return r.json();})
+ .then(function(d){if(d.status!=='ok')throw 0;
+  d.items.slice(0,12).forEach(function(it,n){acc.push({lang:key==='pibhi'?'hi':'en',src:key,head:it.title.trim(),sum:'',url:it.link,day:'Latest',id:it.link,ts:Date.now()-n*60000});});
+ }).catch(function(){});
+}
+function loadWiki(){
+ var t=istNow();
+ function dayFetch(dt,fb){
+  var page='Portal:Current_events/'+wikiDate(dt),url='https://en.wikipedia.org/wiki/'+page;
+  var lbl=dt.toLocaleDateString('en-IN',{day:'numeric',month:'long'});
+  return fetch('https://en.wikipedia.org/w/api.php?action=parse&page='+encodeURIComponent(page)+'&prop=wikitext&format=json&origin=*')
+  .then(function(r){return r.json();}).then(function(d){
+   var wt=(d.parse&&d.parse.wikitext&&d.parse.wikitext['*'])||'',items=parseBullets(wt,url,lbl);
+   if(items.length<5&&fb){var y=new Date(dt);y.setDate(y.getDate()-1);return dayFetch(y,false);}
+   items.slice(0,15).forEach(function(o,i){acc.push({lang:'en',src:'wiki',head:o.t,sum:'',topics:o.topics,url:o.url,day:o.day,sec:o.sec,id:url+'#'+i,ts:Date.now()-3600000*6-i*60000});});
+  }).catch(function(){});
+ }
+ return dayFetch(t,true);
+}
+function ago(ts){var m=Math.max(1,Math.round((Date.now()-ts*1000)/60000));if(m<60)return m+t('m');var h=Math.round(m/60);if(h<48)return h+t('h');return Math.round(h/24)+t('d');}
+function loadAgencies(){
+ return fetch('news.json?t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+  snap=d.generated;
+  d.items.forEach(function(it){if(/youtube\.com|youtu\.be/i.test(it.url))return;
+   acc.push({lang:it.lang||'en',src:'ag',head:it.head,sum:it.desc||'',url:it.url,day:ago(it.ts),agency:it.agency,tags:it.tags,also:it.also||[],ts:it.ts*1000,id:it.id});
+   var T=it.tr||{};Object.keys(T).forEach(function(tl){if(!T[tl]||!T[tl].head)return;acc.push({lang:tl,from:it.lang||'en',tr:1,src:'ag',head:T[tl].head,sum:T[tl].desc||'',url:it.url,day:ago(it.ts),agency:it.agency,tags:it.tags,also:[],ts:it.ts*1000,id:it.id+'~'+tl});});});
+ }).catch(function(){});
+}
+var SVG='<svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-width=".8"><circle cx="20" cy="15" r="14"/><circle cx="20" cy="15" r="9"/><circle cx="80" cy="45" r="18"/><circle cx="80" cy="45" r="11"/><path d="M0 40 L35 28 L55 38 L100 18"/></g></svg>';
+function saved(){try{return JSON.parse(localStorage.smSaved||'[]');}catch(e){return[];}}
+function setSaved(a){try{localStorage.smSaved=JSON.stringify(a);}catch(e){}}
+function cardHTML(c,i,n){
+ var f=FEEDS[c.src]||{},srcName=c.src==='ag'?c.agency:c.src==='wiki'?'Wikipedia \u00b7 '+(c.sec||'Current events'):f.name;
+ var badge=c.tr?t('auto'):c.src==='ag'?(c.lang!=='en'?t('newsl'):(CATN[c.tags[0][0]]||'NEWS')):c.src==='wiki'?'WIKI CURRENT':(c.src==='pib'?'PIB ENGLISH':'\u092a\u0940\u0906\u0908\u092c\u0940');
+ var isSaved=saved().indexOf(c.id)>-1;
+ var heroTxt=c.src==='wiki'?'WIKI':'PIB',tcls=c.src;
+ if(c.src==='ag'){tcls='ag-'+c.tags[0][0];heroTxt='<span class="ag">'+esc(c.agency)+'</span>';}
+ return '<section class="card t-'+tcls+'" data-i="'+i+'">'+
+  '<div class="img"><div class="hero">'+SVG+(c.src==='ag'?heroTxt:'<span>'+heroTxt+'</span>')+'</div><img alt=""><span class="badge">'+badge+'</span></div>'+
+  '<div class="body"><h2 class="head" '+(c.lang!=='en'?'lang="'+c.lang+'"':'')+'>'+esc(c.src==='wiki'?shortHead(c.head):c.head)+'</h2>'+
+  (c.src==='wiki'?'<p class="sum">'+esc(trimWords(c.head,MAXW))+'</p>':'')+
+  (c.src==='ag'?(c.sum?'<p class="sum">'+esc(trimWords(c.sum,MAXW))+'</p>':'')+(c.also.length?'<p class="xs">\u2714 '+t('rep')+' '+(c.also.length+1)+' '+t('repn')+': '+esc(c.agency)+', '+esc(c.also.join(', '))+'</p><p class="xn">'+t('matched')+'</p>':'<p class="xs one">'+t('single')+'</p>'):'')+
+  (c.tr?'<p class="xs atr">'+esc(t('atr').replace('{s}',c.agency+' ('+t('ln_'+c.from)+')'))+'</p>':'')+
+  (c.src==='pib'||c.src==='pibhi'?'<p class="sum" style="color:#6b7a8c">'+t('tapbar')+'</p>':'')+
+  '<div class="meta">'+esc(c.day)+' \u00b7 '+(i+1)+' / '+n+'</div></div>'+
+  '<div class="bar"><a class="read" target="_blank" rel="noopener" href="'+esc(c.url)+'"><b>'+esc(srcName)+'</b><span>'+(c.tr?t('origr').replace('{l}',t('ln_'+c.from)):t('read'))+' \u203a</span></a>'+
+  '<button class="ib sv'+(isSaved?' on':'')+'" data-id="'+esc(c.id)+'" type="button">\u2605</button><button class="ib sh" data-u="'+esc(c.url)+'" data-h="'+esc(c.head+(c.tr?' ('+t('auto')+')':''))+'" data-c="'+esc(srcName)+'" type="button">'+t('share')+'</button></div></section>';
+}
+function ord(l){return l.slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);});}
+function curList(){
+ var l,A=all.filter(function(c){return c.lang===LANG;});
+ if(filter==='saved'){var sv=saved();l=A.filter(function(c){return sv.indexOf(c.id)>-1;});}
+ else if(filter==='all')l=A;
+ else if(filter==='auto')l=A.filter(function(c){return c.tr;});
+ else if(filter==='orig')l=A.filter(function(c){return !c.tr;});
+ else if(filter==='multi')l=A.filter(function(c){return c.src==='ag'&&c.also&&c.also.length;});
+ else if(filter.indexOf('cat:')===0){var k=filter.slice(4);l=A.filter(function(c){return c.src==='ag'&&c.tags.some(function(t){return t[0]===k;});});}
+ else if(filter.indexOf('state:')===0){var st=filter.slice(6);l=A.filter(function(c){return c.src==='ag'&&c.tags.some(function(t){return t[0]==='states'&&t[1]===st;});});}
+ else l=A.filter(function(c){return c.src===filter;});
+ l=ord(l);return l.slice(0,filter==='all'?400:300);
+}
+var io=null,done={};
+function thumb(topic){
+ if(done[topic])return done[topic];
+ done[topic]=fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(topic.replace(/ /g,'_')))
+  .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){return {title:d.title,img:d.thumbnail&&d.thumbnail.source||''};}).catch(function(){return {title:'',img:''};});
+ return done[topic];
+}
+function enrich(card,c){
+ var list=(c.topics||[]).slice(),k=0;
+ (function next(){if(k>=list.length)return;thumb(list[k++]).then(function(o){
+  if(!o.img)return next();
+  var im=card.querySelector('img');im.onload=function(){im.classList.add('ok');};im.src=o.img;
+  var cap=document.createElement('span');cap.className='cap';cap.textContent='Image: '+o.title+' (Wikipedia)';card.querySelector('.img').appendChild(cap);
+ });})();
+}
+var END_EN='Short news cards from public sources: Press Information Bureau (Govt of India), Wikipedia current events, and the public RSS feeds of The Hindu, Indian Express, Hindustan Times, NDTV, Times of India, BBC, DW, France 24, ABC (Australia), Sky News, CBS News, VOA, Al Jazeera and ESPN. Pictures come from linked Wikipedia articles and are captioned with the article name. Each card shows only the headline and the feed own short description, credits the agency, and links to the full story at its source. Nothing is rewritten or invented. The \u201cReported by 2+ sources\u201d tag only means similar headline words appear in more than one listed outlet feed. It is not a fact-check. PIB feeds are read through the free rss2json service. Cards refresh by themselves every 5 minutes while the app is open, and when you tap Refresh.';
+function endP(){return LANG==='en'?END_EN:t('end');}
+function render(){
+ var feed=document.getElementById('feed'),list=curList(),html='';
+ if(!list.length){
+  html='<section class="card t-info"><div class="img"><div class="hero">'+SVG+'<span>'+t('newsl')+'</span></div></div><div class="body"><h2 class="head">'+(filter==='saved'?t('nosaved'):t('nonews'))+'</h2><p class="sum">'+(filter==='saved'?t('tapstar'):t('chk'))+'</p></div></section>';
+ }else list.forEach(function(c,i){html+=cardHTML(c,i,list.length);});
+ html+='<section class="card end"><h2>SamacharMitra</h2><p>'+endP()+'</p><p id="upd" style="color:#ffb74d"></p><p><b>By Crackexam Team</b><br>Prepared and designed by <a href="https://crackexam.co.in">Crackexam.co.in</a> Team</p><button class="ib" id="top2" type="button">\u2191 Back to top</button></section>';
+ feed.innerHTML=html;feed.scrollTop=0;
+ var tb=document.getElementById('top2');if(tb)tb.onclick=function(){feed.scrollTo({top:0,behavior:'smooth'});};
+ if(io)io.disconnect();
+ io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target.dataset.l){e.target.dataset.l=1;var c=list[+e.target.dataset.i];if(c&&c.src==='wiki')enrich(e.target,c);
+  var nx=e.target.nextElementSibling;if(nx&&nx.dataset&&nx.dataset.i!==undefined&&!nx.dataset.l){nx.dataset.l=1;var c2=list[+nx.dataset.i];if(c2&&c2.src==='wiki')enrich(nx,c2);}}});},{root:feed,threshold:.5});
+ Array.prototype.forEach.call(feed.querySelectorAll('.card[data-i]'),function(n){io.observe(n);});
+}
+function sig(l){return l.map(function(c){return c.id;}).join('|');}
+function load(silent){
+ var feedEl2=document.getElementById('feed');
+ if(!silent)feedEl2.innerHTML='<section class="card t-info"><div class="img"><div class="hero">'+SVG+'<span>'+t('newsl')+'</span></div></div><div class="body"><h2 class="head">'+t('loading')+'</h2></div></section>';
+ acc=[];
+ Promise.all([loadRSS('pib'),loadRSS('pibhi'),loadWiki(),loadAgencies()]).then(function(){
+  lastLoad=Date.now();
+  if(silent){
+   if(!acc.length)return;
+   if(sig(acc)===sig(all)){stamp();return;}
+   var before=curList(),idx=Math.round(feedEl2.scrollTop/Math.max(1,feedEl2.clientHeight)),keep=before[idx]&&before[idx].id;
+   all=acc;render();stamp();
+   if(keep){var after=curList(),k=-1;after.forEach(function(c,n){if(c.id===keep)k=n;});if(k>0)feedEl2.scrollTop=k*feedEl2.clientHeight;}
+   return;
+  }
+  all=acc;render();stamp();
+ });
+}
+var NEWEST=0;
+function fmtDT(ms){return new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});}
+function stamp(){var e=document.getElementById('upd');if(!e)return;var n=0;all.forEach(function(c){if(c.src==='ag'&&!c.tr&&c.ts>n)n=c.ts;});
+ e.textContent=(n?t('u1')+': '+fmtDT(n)+' \u00b7 ':'')+(snap?t('u2')+': '+fmtDT(snap*1000)+' \u00b7 ':'')+t('u3')+': '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' \u00b7 '+t('u4');}
+setInterval(function(){if(!document.hidden)load(true);},EVERY);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastLoad>EVERY)load(true);});
+function buildChips(){
+ var L=LANG,list=L==='en'?[['all','all'],['orig','orig'],['auto','auto'],['cat:india','india'],['cat:world','world'],['cat:sports','sports'],['cat:entertainment','entertainment'],['states','states'],['multi','multi'],['pib','pib'],['pibhi','pibhi'],['wiki','wiki'],['saved','saved']]:L==='hi'?[['all','all'],['orig','orig'],['auto','auto'],['multi','multi'],['pibhi','pibhi'],['saved','saved']]:[['all','all'],['orig','orig'],['auto','auto'],['multi','multi'],['saved','saved']];
+ var h=list.map(function(x){return '<button class="chip'+(x[0]===filter?' on':'')+'"'+(x[0]==='states'?' id="stchip"':'')+' data-f="'+x[0]+'" type="button">'+(x[0]==='states'?t('states')+' &#9662;':t(x[1]))+'</button>';}).join('');
+ h+='<button class="chip" id="reload" type="button">'+t('refresh')+'</button>';
+ document.getElementById('chips').innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('#lang button'),function(b){b.classList.toggle('on',b.dataset.l===LANG);});
+ document.documentElement.lang=LANG;
+}
+document.getElementById('chips').addEventListener('click',function(e){
+ var b=e.target.closest('.chip');if(!b)return;
+ if(b.id==='reload'){load(false);return;}
+ if(b.dataset.f==='states'){openSheet();return;}
+ document.querySelectorAll('.chip[data-f]').forEach(function(x){x.classList.remove('on');});b.classList.add('on');filter=b.dataset.f;var sc=document.getElementById('stchip');if(sc)sc.innerHTML=t('states')+' &#9662;';render();
+});
+document.getElementById('lang').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;LANG=b.dataset.l;try{localStorage.smLang=LANG;}catch(x){}filter='all';buildChips();render();stamp();
+});
+buildChips();
+function openSheet(){
+ var cnt={};all.forEach(function(c){if(c.src==='ag')c.tags.forEach(function(t){if(t[0]==='states')cnt[t[1]]=(cnt[t[1]]||0)+1;});});
+ var names=Object.keys(cnt).sort();
+ document.getElementById('sbtn').innerHTML=names.map(function(n){return '<button class="sb" data-s="'+esc(n)+'" type="button">'+esc(n)+' ('+cnt[n]+')</button>';}).join('')||'<p>States load with the agency news. Tap Refresh.</p>';
+ document.getElementById('snote').textContent='State news comes from The Hindu (southern states and "other states") and Indian Express city pages (a city page covers that city/region, e.g. Mumbai and Pune for Maharashtra). States not listed have no free feed in this app yet.';
+ document.getElementById('sheet').style.display='flex';
+}
+document.getElementById('sheet').addEventListener('click',function(e){
+ var b=e.target.closest('.sb');if(b){filter='state:'+b.getAttribute('data-s');document.querySelectorAll('.chip[data-f]').forEach(function(x){x.classList.remove('on');});var sc=document.getElementById('stchip');sc.classList.add('on');sc.textContent=b.getAttribute('data-s')+' \u25be';this.style.display='none';render();return;}
+ if(e.target===this)this.style.display='none';
+});
+
+var feedEl=document.getElementById('feed');
+feedEl.addEventListener('click',function(e){
+ var sh=e.target.closest('.sh');
+ if(sh){var u=sh.getAttribute('data-u'),h=sh.getAttribute('data-h'),cr=sh.getAttribute('data-c')||'',tx=h+(cr?' (Credit: '+cr+')':'');if(navigator.share){navigator.share({title:h,text:tx,url:u}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(tx+' '+u).then(function(){sh.textContent=t('copied');});}return;}
+ var sv=e.target.closest('.sv');
+ if(sv){var id=sv.getAttribute('data-id'),a=saved(),k=a.indexOf(id);if(k>-1)a.splice(k,1);else a.push(id);setSaved(a);sv.classList.toggle('on',k===-1);}
+});
+feedEl.addEventListener('scroll',function(){var m=feedEl.scrollHeight-feedEl.clientHeight;document.getElementById('prog').style.width=(m>0?Math.round(feedEl.scrollTop/m*100):0)+'%';});
+load(false);
+</script>
+</body>
+</html>
